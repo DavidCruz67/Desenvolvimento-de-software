@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curso Técnico de TGPSI - Domina o Futuro Digital</title>
+    <style>
+        /* Reset & Base Styles */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #334155;
+            background-color: #f8fafc;
+        }
+        
+        /* Navigation / Header */
+        header {
+            background-color: #0f172a;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #38bdf8;
+        }
+        .logo {
+            color: #ffffff;
+            font-size: 24px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+        .logo span {
+            color: #38bdf8;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+            color: #ffffff;
+            padding: 80px 5%;
+            text-align: center;
+        }
+        .hero h1 {
+            font-size: 40px;
+            margin-bottom: 20px;
+            font-weight: 800;
+            line-height: 1.2;
+        }
+        .hero h1 span {
+            color: #38bdf8;
+        }
+        .hero h2 {
+            font-size: 20px;
+            font-weight: 400;
+            color: #cbd5e1;
+            max-width: 800px;
+            margin: 0 auto 40px auto;
+        }
+        .cta-btn {
+            display: inline-block;
+            background-color: #0ea5e9;
+            color: #ffffff;
+            padding: 16px 36px;
+            font-size: 18px;
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: 8px;
+            box-shadow: 0 4px 14px rgba(14, 165, 233, 0.4);
+            transition: all 0.3s ease;
+        }
+        .cta-btn:hover {
+            background-color: #0284c7;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(14, 165, 233, 0.6);
+        }
+
+        /* Section Global Styles */
+        section {
+            padding: 60px 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 28px;
+            color: #1e293b;
+            margin-bottom: 40px;
+            position: relative;
+        }
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background-color: #0ea5e9;
+            margin: 10px auto 0 auto;
+            border-radius: 2px;
+        }
+
+        /* About Section */
+        .about-box {
+            background-color: #ffffff;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            border-left: 5px solid #0ea5e9;
+        }
+        .about-box p {
+            font-size: 18px;
+            color: #475569;
+        }
+
+        /* Course Modules / Grid */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
+            margin-top: 20px;
+        }
+        .grid-card {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            border-top: 4px solid #38bdf8;
+            transition: transform 0.3s ease;
+        }
+        .grid-card:hover {
+            transform: translateY(-5px);
+        }
+        .grid-card h3 {
+            color: #1e293b;
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+        .grid-card p {
+            font-size: 15px;
+            color: #64748b;
+        }
+
+        /* Benefits Table */
+        .table-container {
+            overflow-x: auto;
+            margin-top: 20px;
+            background-color: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+        th, td {
+            padding: 18px 24px;
+        }
+        th {
+            background-color: #0f172a;
+            color: #ffffff;
+            font-size: 16px;
+        }
+        tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+        tr:border-bottom {
+            border-bottom: 1px solid #e2e8f0;
+        }
+        td strong {
+            color: #0f172a;
+        }
+
+        /* Careers / List */
+        .careers-section {
+            background-color: #f1f5f9;
+            max-width: 100%;
+            padding: 60px 5%;
+        }
+        .careers-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .careers-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+        .careers-list li {
+            background-color: #ffffff;
+            padding: 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            color: #1e293b;
+            display: flex;
+            align-items: center;
+            border-left: 4px solid #10b981;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        /* Testimonials */
+        .testimonial {
+            background-color: #ffffff;
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+            position: relative;
+            font-style: italic;
+        }
+        .testimonial blockquote {
+            font-size: 18px;
+            color: #475569;
+            margin-bottom: 20px;
+            line-height: 1.7;
+        }
+        .testimonial .author {
+            font-style: normal;
+            font-weight: bold;
+            color: #0f172a;
+            text-align: right;
+        }
+
+        /* Form / Registration Section */
+        .form-section {
+            background-color: #e0f2fe;
+            max-width: 100%;
+            padding: 60px 5%;
+        }
+        .form-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        .form-container h3 {
+            font-size: 22px;
+            margin-bottom: 10px;
+            color: #0f172a;
+            text-align: center;
+        }
+        .form-container p {
+            text-align: center;
+            color: #64748b;
+            margin-bottom: 30px;
+            font-size: 15px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #334155;
+            font-size: 14px;
+        }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 15px;
+            background-color: #f8fafc;
+            color: #334155;
+            transition: border-color 0.3s ease;
+        }
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #0ea5e9;
+            background-color: #ffffff;
+        }
+        .submit-btn {
+            width: 100%;
+            background-color: #10b981;
+            color: #ffffff;
+            padding: 16px;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+        }
+        .submit-btn:hover {
+            background-color: #059669;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #0f172a;
+            color: #94a3b8;
+            text-align: center;
+            padding: 30px 5%;
+            font-size: 14px;
+            border-top: 1px solid #1e293b;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 32px; }
+            .hero h2 { font-size: 18px; }
+            th, td { padding: 12px 16px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="logo">ESCOLA<span>TÉCNICA</span></div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Domina o Futuro Digital:<br>Torna-te Programador com o Curso Técnico de <span>TGPSI</span>!</h1>
+        <h2>Aprende a criar software, programar aplicações e gerir sistemas do zero. O mercado tecnológico está à tua procura.</h2>
+        <a href="#inscricao" class="cta-btn">QUERO GARANTIR A MINHA VAGA</a>
+    </section>
+
+    <!-- O que é o curso -->
+    <section id="sobre">
+        <h2 class="section-title">O que é o Curso de TGPSI?</h2>
+        <div class="about-box">
+            <p>O curso de <strong>Técnico de Gestão e Programação de Sistemas Informáticos (TGPSI)</strong> é um curso de dupla certificação (Ensino Secundário + Nível 4 da União Europeia) altamente focado em competências práticas. Aqui não ficas apenas pela teoria: crias código, geres redes, desenhas bases de dados e ficas totalmente preparado para o mercado de trabalho ou para prosseguir estudos no Ensino Superior.</p>
+        </div>
+    </section>
+
+    <!-- O que vais aprender -->
+    <section id="aprendizagem">
+        <h2 class="section-title">O que vais aprender a dominar?</h2>
+        <div class="grid-container">
+            <div class="grid-card">
+                <h3>Programação Estruturada e POO</h3>
+                <p>Domina as bases fundamentais do desenvolvimento de software através de linguagens como C, C#, Java ou Python.</p>
+            </div>
+            <div class="grid-card">
+                <h3>Desenvolvimento Web & Mobile</h3>
+                <p>Cria sites e aplicações web dinâmicas utilizando HTML5, CSS3, JavaScript, PHP e as frameworks mais modernas do mercado.</p>
+            </div>
+            <div class="grid-card">
+                <h3>Bases de Dados</h3>
+                <p>Aprende a desenhar, estruturar, gerir e consultar bases de dados relacionais complexas utilizando a linguagem SQL.</p>
+            </div>
+            <div class="grid-card">
+                <h3>Redes e Sistemas Operativos</h3>
+                <p>Configura redes informáticas, servidores e aprende a gerir com segurança ambientes empresariais Windows e Linux.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Porquê escolher a instituição -->
+    <section id="beneficios">
+        <h2 class="section-title">Porquê escolher a nossa instituição?</h2>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Benefício</th>
+                        <th>O que ganhas com isto?</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Estágio Garantido</strong></td>
+                        <td>Integração numa empresa parceira do setor tecnológico para ganhares experiência no mundo real.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Laboratórios Modernos</strong></td>
+                        <td>Computadores equipados com as mais recentes ferramentas e ambientes de desenvolvimento utilizados na indústria.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Professores Ativos</strong></td>
+                        <td>Corpo docente qualificado que acompanha diariamente as exigências e tendências do mercado de TI.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Dupla Certificação</strong></td>
+                        <td>Concluis o 12º ano de escolaridade e obténs imediatamente um diploma profissional de Nível 4 do QEQ.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Saídas Profissionais -->
+    <div class="careers-section" id="saidas">
+        <section>
+            <h2 class="section-title">Saídas Profissionais: Onde podes trabalhar?</h2>
+            <div class="careers-container">
+                <ul class="careers-list">
+                    <li>Programador Web e Mobile</li>
+                    <li>Técnico de Gestão de Bases de Dados</li>
+                    <li>Técnico de Suporte Informático e Redes</li>
+                    <li>Consultor de TI / Gestor de Sistemas</li>
+                </ul>
+                <div style="text-align: center; margin-top: 30px; font-weight: 500; color: #475569;">
+                    * E ficas totalmente preparado para seguir para a Universidade (Engenharia Informática, Ciência de Computadores, etc.).
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Testemunho -->
+    <section id="testemunhos">
+        <h2 class="section-title">O que dizem os nossos alunos?</h2>
+        <div class="testimonial">
+            <blockquote>
+                "Entrei no curso sem saber uma única linha de código. Hoje, graças ao estágio e a tudo o que aprendi em TGPSI, trabalho como Developer numa empresa internacional. Recomendo a 100%!"
+            </blockquote>
+            <div class="author">— Ana Silva, Ex-aluna e Web Developer</div>
+        </div>
+    </section>
+
+    <!-- Formulário -->
+    <div class="form-section" id="inscricao">
+        <div class="form-container">
+            <h3>As vagas são limitadas. Não deixes o teu futuro para depois!</h3>
+            <p>Preenche o formulário abaixo para receberes todas as informações no teu e-mail ou garantires já a tua pré-inscrição.</p>
+            <form action="#" method="POST" onsubmit="event.preventDefault(); alert('Inscrição simulada com sucesso!');">
+                <div class="form-group">
+                    <label for="nome">Nome Completo</label>
+                    <input type="text" id="nome" name="nome" placeholder="Insere o teu nome completo" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">E-mail</label>
+                    <input type="email" id="email" name="email" placeholder="O teu melhor e-mail" required>
+                </div>
+                <div class="form-group">
+                    <label for="telefone">Contacto Telefónico</label>
+                    <input type="tel" id="telefone" name="telefone" placeholder="Ex: 912345678" required>
+                </div>
+                <div class="form-group">
+                    <label for="ano_escolar">Ano Escolar Atual</label>
+                    <select id="ano_escolar" name="ano_escolar" required>
+                        <option value="" disabled selected>Seleciona o teu ano letivo atual</option>
+                        <option value="9">9º Ano</option>
+                        <option value="10">10º Ano</option>
+                        <option value="11">11º Ano</option>
+                        <option value="12">12º Ano / Outro</option>
+                    </select>
+                </div>
+                <button type="submit" class="submit-btn">QUERO CONSTRUIR O MEU FUTURO HOJE</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Escola Técnica. Todos os direitos reservados.</p>
+        <p style="margin-top: 5px; font-size: 12px; color: #64748b;">Curso financiado e homologado de acordo com os regulamentos da UE e do Quadro Europeu de Qualificações.</p>
+    </footer>
+
+</body>
+</html>
